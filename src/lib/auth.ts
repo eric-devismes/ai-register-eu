@@ -40,9 +40,16 @@ export interface AdminSession {
 
 // ─── JWT Helpers ────────────────────────────────────────
 
+let warnedWeakSecret = false;
+
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
   if (!secret) throw new Error("JWT_SECRET not set");
+  if (secret.length < 16) throw new Error("JWT_SECRET too weak: must be at least 16 characters (32+ recommended)");
+  if (secret.length < 32 && !warnedWeakSecret) {
+    warnedWeakSecret = true;
+    console.warn("[auth] JWT_SECRET is shorter than 32 characters — rotate to a stronger secret (openssl rand -base64 32)");
+  }
   return new TextEncoder().encode(secret);
 }
 
@@ -201,6 +208,16 @@ export function hasAdminPermission(role: AdminRole, action: "view" | "edit" | "m
     case "manage_admins":
       return role === "owner"; // Only owner can add/remove admins
   }
+}
+
+/**
+ * Get the current admin session only if its role is one of `roles`.
+ * Returns null when not logged in or the role is insufficient.
+ */
+export async function requireAdminRole(...roles: AdminRole[]): Promise<AdminSession | null> {
+  const session = await getAdminSession();
+  if (!session || !roles.includes(session.role)) return null;
+  return session;
 }
 
 /**

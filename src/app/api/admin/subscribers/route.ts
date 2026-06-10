@@ -6,11 +6,12 @@
  */
 
 import { NextResponse } from "next/server";
-import { getAdminSession } from "@/lib/auth";
+import { requireAdminRole } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 
 export async function POST(request: Request) {
-  const session = await getAdminSession();
+  // Customer data is restricted to owner/admin roles (editors manage content only)
+  const session = await requireAdminRole("owner", "admin");
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
 
   const { email, name, tier, role, industry, orgSize, companyId } = await request.json();
@@ -38,7 +39,8 @@ export async function POST(request: Request) {
 }
 
 export async function PATCH(request: Request) {
-  const session = await getAdminSession();
+  // Customer data is restricted to owner/admin roles (editors manage content only)
+  const session = await requireAdminRole("owner", "admin");
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 403 });
 
   const { id, ...updates } = await request.json();

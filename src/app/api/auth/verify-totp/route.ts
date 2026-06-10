@@ -14,10 +14,15 @@ import {
   createSession,
   setSessionCookie,
 } from "@/lib/auth";
+import { rateLimit, clientIp, tooManyRequests } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
-    const { password, code, email, adminId } = await request.json();
+    // 6-digit codes are brute-forceable: 5 attempts per 5 minutes per IP
+    const ipLimit = rateLimit(`totp:ip:${clientIp(request)}`, 5, 5 * 60 * 1000);
+    if (!ipLimit.allowed) return tooManyRequests(ipLimit.retryAfterSeconds);
+
+    const { password, code, email } = await request.json();
 
     if (!password || !code) {
       return NextResponse.json({ error: "Password and TOTP code required" }, { status: 400 });

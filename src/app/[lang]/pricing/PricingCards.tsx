@@ -83,14 +83,23 @@ export function PricingCards() {
   const t = useT();
   const [loading, setLoading] = useState<string | null>(null);
 
+  function isTrustedCheckoutUrl(url: string): boolean {
+    try {
+      const { protocol, hostname } = new URL(url);
+      return protocol === "https:" && (hostname === "lemonsqueezy.com" || hostname.endsWith(".lemonsqueezy.com"));
+    } catch {
+      return false;
+    }
+  }
+
   async function handleClick(action: "free" | "pro" | "enterprise") {
     if (action === "free") {
-      window.location.href = `/${locale}/subscribe`;
+      window.location.assign(`/${locale}/subscribe`);
       return;
     }
 
     if (action === "enterprise") {
-      window.location.href = `/${locale}/contact`;
+      window.location.assign(`/${locale}/contact`);
       return;
     }
 
@@ -104,8 +113,9 @@ export function PricingCards() {
       });
 
       const data = await res.json();
-      if (data.url) {
-        window.location.href = data.url;
+      // Only follow redirects to the LemonSqueezy checkout domain
+      if (data.url && isTrustedCheckoutUrl(data.url)) {
+        window.location.assign(data.url);
       } else {
         alert(data.error || t("pricing.cards.paymentError"));
         setLoading(null);

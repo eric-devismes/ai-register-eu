@@ -11,13 +11,24 @@
 
 import { NextResponse } from "next/server";
 import { authenticateAdmin, createSession, setSessionCookie } from "@/lib/auth";
+import { rateLimit, clientIp, tooManyRequests } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
   try {
+    // Throttle password brute-force: 5 attempts per 15 minutes per IP
+    const ipLimit = rateLimit(`login:ip:${clientIp(request)}`, 5, 15 * 60 * 1000);
+    if (!ipLimit.allowed) return tooManyRequests(ipLimit.retryAfterSeconds);
+
     const { email, password } = await request.json();
 
     if (!password) {
       return NextResponse.json({ error: "Password required" }, { status: 400 });
+    }
+
+    // Also throttle per account so a distributed attack can't focus one email
+    if (email) {
+      const emailLimit = rateLimit(`login:email:${String(email).toLowerCase()}`, 10, 15 * 60 * 1000);
+      if (!emailLimit.allowed) return tooManyRequests(emailLimit.retryAfterSeconds);
     }
 
     // Authenticate against DB or legacy env vars
