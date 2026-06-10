@@ -64,7 +64,7 @@ interface Entry {
   system: { slug: string; name: string; vendor: string } | null;
 }
 
-export function NewsfeedClient({ entries, tier = "anonymous", lang = "en" }: { entries: Entry[]; tier?: string; lang?: string }) {
+export function NewsfeedClient({ entries, tier = "anonymous" }: { entries: Entry[]; tier?: string; lang?: string }) {
   const locale = useLocale();
   const t = useT();
   const [tab, setTab] = useState<"news" | "calendar">("news");

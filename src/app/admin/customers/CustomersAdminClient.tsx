@@ -413,15 +413,19 @@ function UsersTab({
   // When highlightUserId changes, auto-expand that row
   useEffect(() => {
     if (highlightUserId) {
-      setExpandedId(highlightUserId);
-      setSearch("");
-      setTierFilter("all");
-      // Scroll after render
-      setTimeout(() => {
-        const el = document.getElementById(`user-row-${highlightUserId}`);
-        el?.scrollIntoView({ behavior: "smooth", block: "center" });
-        clearHighlight();
-      }, 100);
+      // Defer state updates so the effect body stays side-effect-only,
+      // then scroll once the expanded row has rendered.
+      const timer = setTimeout(() => {
+        setExpandedId(highlightUserId);
+        setSearch("");
+        setTierFilter("all");
+        setTimeout(() => {
+          const el = document.getElementById(`user-row-${highlightUserId}`);
+          el?.scrollIntoView({ behavior: "smooth", block: "center" });
+          clearHighlight();
+        }, 100);
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [highlightUserId, clearHighlight]);
 

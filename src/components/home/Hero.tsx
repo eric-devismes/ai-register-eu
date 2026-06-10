@@ -10,7 +10,6 @@
  */
 
 import { useState, useRef, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { useT, useLocale } from "@/lib/locale-context";
 import { renderMarkdownInline } from "@/lib/utils/markdown";
 
@@ -63,7 +62,6 @@ export default function Hero() {
   const inputRef = useRef<HTMLInputElement>(null);
   const t = useT();
   const locale = useLocale();
-  const router = useRouter();
 
   const localeSuggestions = suggestions[locale] || suggestions.en;
 

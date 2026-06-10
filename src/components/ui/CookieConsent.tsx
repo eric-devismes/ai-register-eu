@@ -12,27 +12,30 @@
  *   - "Essential only": sets consent cookie with essential-only flag
  */
 
-import { useState, useEffect } from "react";
+import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useT, useLocale } from "@/lib/locale-context";
 
 const CONSENT_COOKIE = "cookie-consent";
 
+const subscribeNever = () => () => {};
+const hasConsentCookie = () =>
+  document.cookie.split(";").some((c) => c.trim().startsWith(`${CONSENT_COOKIE}=`));
+// On the server, assume consent so the banner never flashes during SSR
+const hasConsentServer = () => true;
+
 export default function CookieConsent() {
-  const [visible, setVisible] = useState(false);
+  // Read the consent cookie client-side only (server snapshot hides the banner)
+  const hasConsent = useSyncExternalStore(subscribeNever, hasConsentCookie, hasConsentServer);
+  const [dismissed, setDismissed] = useState(false);
+  const visible = !hasConsent && !dismissed;
   const t = useT();
   const locale = useLocale();
-
-  useEffect(() => {
-    // Show banner only if no consent cookie exists
-    const hasConsent = document.cookie.split(";").some((c) => c.trim().startsWith(`${CONSENT_COOKIE}=`));
-    if (!hasConsent) setVisible(true);
-  }, []);
 
   function accept(choice: "all" | "essential") {
     // Set consent cookie (1 year)
     document.cookie = `${CONSENT_COOKIE}=${choice}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`;
-    setVisible(false);
+    setDismissed(true);
   }
 
   if (!visible) return null;

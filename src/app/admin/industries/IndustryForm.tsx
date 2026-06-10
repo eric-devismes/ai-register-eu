@@ -9,6 +9,8 @@
  *   - Icon Name: identifier for the frontend icon
  */
 
+import Link from "next/link";
+
 // Predefined color options to choose from
 const COLOR_OPTIONS = [
   { label: "Blue",    value: "bg-blue-100 text-blue-700" },
@@ -85,7 +87,7 @@ export default function IndustryForm({ industry, action }: IndustryFormProps) {
         <button type="submit" className="rounded-lg bg-eu-blue px-6 py-3 text-sm font-semibold text-white transition hover:bg-eu-blue-light">
           {industry ? "Save Changes" : "Create Industry"}
         </button>
-        <a href="/admin/industries" className="text-sm text-text-secondary hover:text-text-primary">Cancel</a>
+        <Link href="/admin/industries" className="text-sm text-text-secondary hover:text-text-primary">Cancel</Link>
       </div>
     </form>
   );

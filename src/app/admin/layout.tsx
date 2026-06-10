@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: "Admin",
 };
 
+// Admin pages must always show live data — never prerender them at build time.
+export const dynamic = "force-dynamic";
+
 export default function AdminLayout({
   children,
 }: {

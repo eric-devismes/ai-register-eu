@@ -25,7 +25,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : "en";
-  return getPageMetadata(locale as Locale, "compare");
+  return getPageMetadata(locale as Locale, "compare", "/compare");
 }
 
 export default async function ComparePage({ params }: PageProps) {

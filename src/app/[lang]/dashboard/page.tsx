@@ -32,7 +32,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : "en";
-  return getPageMetadata(locale as Locale, "dashboard");
+  return getPageMetadata(locale as Locale, "dashboard", "/dashboard");
 }
 
 export default async function DashboardPage({ params }: PageProps) {

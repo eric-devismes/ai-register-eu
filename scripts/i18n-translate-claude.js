@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * i18n-translate-claude — Dictionary backfill via Anthropic Claude (Haiku 4.5).
  *

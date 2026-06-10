@@ -23,7 +23,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : "en";
-  return getPageMetadata(locale as Locale, "podium");
+  return getPageMetadata(locale as Locale, "podium", "/podium");
 }
 
 export default async function PodiumPage({ params }: PageProps) {

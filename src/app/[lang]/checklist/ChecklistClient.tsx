@@ -10,7 +10,7 @@
  */
 
 import { useState, useCallback, useRef } from "react";
-import { useLocale, useT } from "@/lib/locale-context";
+import { useLocale } from "@/lib/locale-context";
 
 // ─── Types ──────────────────────────────────────────────
 
@@ -92,7 +92,6 @@ export function ChecklistClient({
   frameworkOptions: FrameworkOption[];
 }) {
   const locale = useLocale();
-  const t = useT();
   const [phase, setPhase] = useState<Phase>("select");
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [checklist, setChecklist] = useState<ChecklistFramework[]>([]);

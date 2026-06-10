@@ -20,7 +20,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "regulations");
+  return getPageMetadata(lang as Locale, "regulations", "/regulations");
 }
 
 const BADGE_COLORS: Record<string, string> = {

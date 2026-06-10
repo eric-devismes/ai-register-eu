@@ -32,7 +32,7 @@ async function initDeepL() {
   deeplTranslate = async (text: string, targetLang: string) => {
     const result = await translator.translateText(
       text,
-      "en" as "en",
+      "en" as const,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       targetLang as any
     );

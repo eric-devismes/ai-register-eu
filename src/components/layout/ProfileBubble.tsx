@@ -9,7 +9,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { useLocale, useT } from "@/lib/locale-context";
+import { useLocale } from "@/lib/locale-context";
 
 interface ProfileBubbleProps {
   name: string | null;
@@ -46,7 +46,6 @@ export default function ProfileBubble({ name, email, tier }: ProfileBubbleProps)
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const locale = useLocale();
-  const t = useT();
 
   const initials = getInitials(name, email);
   const l = (path: string) => `/${locale}${path}`;

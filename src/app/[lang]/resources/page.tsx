@@ -9,7 +9,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "resources");
+  return getPageMetadata(lang as Locale, "resources", "/resources");
 }
 
 export default function ResourcesPage({

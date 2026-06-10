@@ -14,9 +14,9 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import { getAllSystems, getPublishedFrameworks } from "@/lib/queries";
+import { getAllSystems } from "@/lib/queries";
 import { computeOverallScore } from "@/lib/scoring";
-import { FREE_TIER_SYSTEM_SLUGS, getEffectiveTier, type SubscriptionTier } from "@/lib/tier-access";
+import { FREE_TIER_SYSTEM_SLUGS, getEffectiveTier } from "@/lib/tier-access";
 import { DatabaseGrid } from "./DatabaseGrid";
 import { getPageMetadata, type Locale } from "@/lib/i18n";
 import { getTranslatedBatch } from "@/lib/get-translation";
@@ -28,7 +28,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "database");
+  return getPageMetadata(lang as Locale, "database", "/database");
 }
 
 export default async function DatabasePage({ params, searchParams }: { params: Promise<{ lang: string }>; searchParams: Promise<{ q?: string }> }) {

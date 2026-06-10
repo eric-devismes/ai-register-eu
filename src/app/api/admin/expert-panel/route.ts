@@ -7,20 +7,14 @@
  */
 
 import { NextRequest, NextResponse } from "next/server";
-import { cookies } from "next/headers";
-import { prisma } from "@/lib/db";
+import { getAdminSession } from "@/lib/auth";
 import { runExpertDiscussion, submitCeoDecision, listDiscussions } from "@/lib/expert-panel";
 
 export const maxDuration = 120; // Expert discussions involve multiple LLM calls
 
 async function isAdmin(): Promise<boolean> {
-  const jar = await cookies();
-  const sessionId = jar.get("admin_session")?.value;
-  if (!sessionId) return false;
-  const session = await prisma.adminUser.findFirst({
-    where: { id: sessionId, active: true },
-  });
-  return !!session;
+  const session = await getAdminSession();
+  return session !== null;
 }
 
 // ─── POST: Start a new discussion ──────────────────────

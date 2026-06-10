@@ -37,7 +37,6 @@ const TIER_BADGES: Record<string, string> = {
 
 export function CompaniesClient({
   companies: initial,
-  allSystems,
 }: {
   companies: Company[];
   allSystems: AISystem[];

@@ -10,10 +10,16 @@
 
 export const dynamic = "force-dynamic";
 
+import { redirect } from "next/navigation";
+import { requireAdminRole } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { CustomersClient } from "./CustomersClient";
 
 export default async function AdminCustomersPage() {
+  // Customer data is restricted to owner/admin roles
+  const session = await requireAdminRole("owner", "admin");
+  if (!session) redirect("/admin");
+
   const subscribers = await prisma.subscriber.findMany({
     orderBy: { createdAt: "desc" },
     include: {

@@ -22,7 +22,6 @@
     "@lemonsqueezy/lemonsqueezy.js": "^4.0.0",
     "@prisma/adapter-pg": "^7.6.0",
     "@prisma/client": "^7.6.0",
-    "@vercel/postgres": "^0.10.0",
     "bcryptjs": "^3.0.3",
     "deepl-node": "^1.25.0",
     "dotenv": "^17.3.1",

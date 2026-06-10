@@ -32,15 +32,13 @@ export default function ChatWidget() {
   const locale = useLocale();
   const t = useT();
 
-  // Welcome message
-  useEffect(() => {
-    if (open && messages.length === 0) {
-      setMessages([{
-        role: "assistant",
-        content: t("chat.welcomeMessage"),
-      }]);
-    }
-  }, [open, messages.length, t]);
+  function handleOpen() {
+    setOpen(true);
+    // Seed the welcome message on first open
+    setMessages((prev) =>
+      prev.length === 0 ? [{ role: "assistant", content: t("chat.welcomeMessage") }] : prev
+    );
+  }
 
   // Scroll chat panel to bottom on new messages (NOT the page)
   useEffect(() => {
@@ -100,7 +98,7 @@ export default function ChatWidget() {
       {/* Floating bubble */}
       {!open && (
         <button
-          onClick={() => setOpen(true)}
+          onClick={handleOpen}
           className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#003399] text-white shadow-lg transition hover:bg-[#003399]/90 hover:shadow-xl"
           aria-label={t("chat.openChat")}
         >

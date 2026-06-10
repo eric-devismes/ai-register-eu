@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "methodology");
+  return getPageMetadata(lang as Locale, "methodology", "/methodology");
 }
 
 // Dimension config — names and criteria resolved via dictionary keys

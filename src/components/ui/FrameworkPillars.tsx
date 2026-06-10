@@ -22,7 +22,7 @@ interface FrameworkPillarsProps {
   sections: Section[];
 }
 
-export default function FrameworkPillars({ frameworkName, sections }: FrameworkPillarsProps) {
+export default function FrameworkPillars({ sections }: FrameworkPillarsProps) {
   const t = useT();
   if (sections.length === 0) return null;
 

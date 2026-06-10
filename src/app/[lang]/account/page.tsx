@@ -277,6 +277,7 @@ export default function AccountPage() {
                   <p className="text-sm font-medium text-gray-900">{t("account.exportData")}</p>
                   <p className="text-xs text-gray-500">{t("account.exportSub")}</p>
                 </div>
+                {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- file download from an API route, not a page navigation */}
                 <a href="/api/account/export" className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200">
                   {t("account.downloadJson")}
                 </a>

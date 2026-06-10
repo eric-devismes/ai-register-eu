@@ -24,7 +24,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : "en";
-  return getPageMetadata(locale as Locale, "businessCase");
+  return getPageMetadata(locale as Locale, "businessCase", "/business-case");
 }
 
 export default async function BusinessCasePage({ params }: PageProps) {

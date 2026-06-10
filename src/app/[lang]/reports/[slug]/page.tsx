@@ -24,7 +24,7 @@ import {
   REPORT_DISCLAIMER,
   AUTO_TRANSLATED_DISCLAIMER,
 } from "@/data/reports-content";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, getLocaleAlternates, type Locale } from "@/lib/i18n";
 
 interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
@@ -58,6 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: report.title,
     description: report.subtitle,
+    alternates: getLocaleAlternates(lang as Locale, `/reports/${slug}`),
     openGraph: {
       title: report.title,
       description: report.subtitle,

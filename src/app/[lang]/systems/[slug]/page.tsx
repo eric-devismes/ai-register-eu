@@ -17,19 +17,20 @@ import { getTranslatedField } from "@/lib/get-translation";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SystemDetailClient from "./SystemDetailClient";
-import type { Locale } from "@/lib/i18n";
+import { getLocaleAlternates, type Locale } from "@/lib/i18n";
 
 interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
   const system = await getSystemBySlug(slug);
   if (!system) return {};
   return {
     title: `${system.name} | VendorScope`,
     description: `EU compliance assessment for ${system.name} by ${system.vendor}. Scores across EU AI Act, GDPR, DORA, and more.`,
+    alternates: getLocaleAlternates(lang as Locale, `/systems/${slug}`),
   };
 }
 

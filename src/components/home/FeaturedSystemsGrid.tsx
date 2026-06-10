@@ -75,7 +75,6 @@ function useRiskLabel() {
 
 export function FeaturedSystemsGrid({
   systems,
-  frameworks: _frameworks,
 }: {
   systems: AISystem[];
   frameworks: Framework[];

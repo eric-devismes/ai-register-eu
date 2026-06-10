@@ -10,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "pricingSuccess");
+  return getPageMetadata(lang as Locale, "pricingSuccess", "/pricing/success");
 }
 
 export default function PricingSuccessPage({

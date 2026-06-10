@@ -202,8 +202,8 @@ async function backfillEntity(
 ): Promise<{ translated: number; inputTokens: number; outputTokens: number }> {
   const fields = FIELDS_TO_TRANSLATE[entityType];
   let translated = 0;
-  let inputTokens = 0;
-  let outputTokens = 0;
+  const inputTokens = 0;
+  const outputTokens = 0;
 
   console.log(`\n[${entityType}s] ${records.length} records × ${fields.length} fields × ${TARGET_LOCALES.length} locales`);
 
@@ -231,7 +231,6 @@ async function backfillEntity(
       process.stdout.write(`  [${locale}.${field}] ${todo.length} items`);
       for (let i = 0; i < todo.length; i += BATCH_SIZE) {
         const slice = todo.slice(i, i + BATCH_SIZE);
-        const start = Date.now();
         try {
           const results = await translateBatch({ items: slice, locale, entityType });
           // We track usage via per-batch response, but translateBatch doesn't return it.

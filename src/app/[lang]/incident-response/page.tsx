@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "incidentResponse");
+  return getPageMetadata(lang as Locale, "incidentResponse", "/incident-response");
 }
 
 export default async function IncidentResponsePage({

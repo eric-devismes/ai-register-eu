@@ -21,19 +21,20 @@ import Header from "@/components/layout/Header";
 import CollapsibleSection from "@/components/ui/CollapsibleSection";
 import FrameworkPillars from "@/components/ui/FrameworkPillars";
 import Footer from "@/components/layout/Footer";
-import { getDictionary, type Locale } from "@/lib/i18n";
+import { getDictionary, getLocaleAlternates, type Locale } from "@/lib/i18n";
 
 interface PageProps {
   params: Promise<{ lang: string; slug: string }>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { lang, slug } = await params;
   const framework = await getFrameworkBySlug(slug);
   if (!framework) return {};
   return {
     title: `${framework.name} | VendorScope`,
     description: framework.description?.slice(0, 160) || `EU regulatory framework: ${framework.name}. Compliance requirements and AI system assessments.`,
+    alternates: getLocaleAlternates(lang as Locale, `/regulations/${slug}`),
   };
 }
 
