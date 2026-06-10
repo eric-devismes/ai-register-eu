@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "contact");
+  return getPageMetadata(lang as Locale, "contact", "/contact");
 }
 
 export default function ContactPage({

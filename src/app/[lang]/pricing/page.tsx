@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "pricing");
+  return getPageMetadata(lang as Locale, "pricing", "/pricing");
 }
 
 const serviceIcons = [

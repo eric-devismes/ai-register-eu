@@ -16,7 +16,7 @@ import SpiderChart from "@/components/charts/SpiderChart";
 import RoleDrillDown from "@/components/systems/RoleDrillDown";
 import { gradeColor } from "@/lib/scoring";
 import { Tooltip } from "@/components/ui/Tooltip";
-import { RISK_BADGES, RISK_TOOLTIPS } from "@/lib/constants";
+import { RISK_TOOLTIPS } from "@/lib/constants";
 import EvidenceReviewBanner from "@/components/evidence/EvidenceReviewBanner";
 import { ClaimChip, VerifiedBadge } from "@/components/evidence/ClaimEvidence";
 import { useT } from "@/lib/locale-context";

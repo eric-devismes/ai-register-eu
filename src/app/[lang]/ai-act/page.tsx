@@ -11,7 +11,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "aiAct");
+  return getPageMetadata(lang as Locale, "aiAct", "/ai-act");
 }
 
 const wedgeRows = [1, 2, 3, 4, 5, 6] as const;

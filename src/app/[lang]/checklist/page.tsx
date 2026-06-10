@@ -25,7 +25,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : "en";
-  return getPageMetadata(locale as Locale, "checklist");
+  return getPageMetadata(locale as Locale, "checklist", "/checklist");
 }
 
 export default async function ChecklistPage({ params }: PageProps) {

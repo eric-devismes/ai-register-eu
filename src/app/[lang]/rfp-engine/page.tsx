@@ -23,7 +23,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : "en";
-  return getPageMetadata(locale as Locale, "rfpEngine");
+  return getPageMetadata(locale as Locale, "rfpEngine", "/rfp-engine");
 }
 
 export default async function RFPEnginePage({ params }: PageProps) {

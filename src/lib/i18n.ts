@@ -117,22 +117,76 @@ export async function getDictionary(locale: Locale) {
   }
 }
 
+/** Open Graph locale codes for the supported languages. */
+export const ogLocaleMap: Record<Locale, string> = {
+  en: "en_GB",
+  fr: "fr_FR",
+  de: "de_DE",
+  es: "es_ES",
+  it: "it_IT",
+  nl: "nl_NL",
+  pl: "pl_PL",
+  ro: "ro_RO",
+  pt: "pt_PT",
+  cs: "cs_CZ",
+  el: "el_GR",
+  hu: "hu_HU",
+  sv: "sv_SE",
+  bg: "bg_BG",
+};
+
+/**
+ * Canonical + hreflang alternates for a page. `path` is the locale-less
+ * path ("" for home, "/pricing", ...). URLs are relative — resolved against
+ * `metadataBase` from the root layout.
+ */
+export function getLocaleAlternates(locale: Locale, path: string) {
+  const languages: Record<string, string> = {};
+  for (const l of activeLocales) {
+    languages[l] = `/${l}${path}`;
+  }
+  // Search engines fall back to x-default for unlisted languages
+  languages["x-default"] = `/${defaultLocale}${path}`;
+  return {
+    canonical: `/${locale}${path}`,
+    languages,
+  };
+}
+
 /**
  * Build a Next.js Metadata object from a dictionary `meta.<page>` entry.
  * Priority pages call this from generateMetadata so titles/descriptions
  * localize alongside the UI.
+ *
+ * When `path` is given (locale-less, e.g. "/pricing"), the result also
+ * carries canonical + hreflang alternates and the localized OG locale.
  */
 export async function getPageMetadata(
   locale: Locale,
-  pageKey: string
-): Promise<{ title: string | { absolute: string }; description: string }> {
+  pageKey: string,
+  path?: string
+): Promise<{
+  title: string | { absolute: string };
+  description: string;
+  alternates?: ReturnType<typeof getLocaleAlternates>;
+  openGraph?: { locale: string; type: "website"; siteName: string };
+}> {
+  // openGraph replaces (not merges with) the root layout's openGraph,
+  // so repeat type/siteName here.
+  const seo = path !== undefined
+    ? {
+        alternates: getLocaleAlternates(locale, path),
+        openGraph: { locale: ogLocaleMap[locale], type: "website" as const, siteName: "VendorScope" },
+      }
+    : {};
+
   const dict = await getDictionary(locale);
   const meta = dict?.meta?.[pageKey];
   if (meta?.title && meta?.description) {
     // Homepage title already includes the brand name; use absolute to skip the
     // root layout template ("%s | VendorScope") that would otherwise append it.
     const title = pageKey === "home" ? { absolute: meta.title } : meta.title;
-    return { title, description: meta.description };
+    return { title, description: meta.description, ...seo };
   }
   // Fallback to English if the key is missing (i18n:check will flag this)
   const fallback = (await import("@/dictionaries/en.json")).default as {
@@ -143,5 +197,6 @@ export async function getPageMetadata(
   return {
     title: pageKey === "home" ? { absolute: fallbackTitle } : fallbackTitle,
     description: en?.description ?? "AI Intelligence for European Decision-Makers",
+    ...seo,
   };
 }

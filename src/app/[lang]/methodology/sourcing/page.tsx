@@ -10,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ lang: string }>;
 }): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "sourcing");
+  return getPageMetadata(lang as Locale, "sourcing", "/methodology/sourcing");
 }
 
 export default function SourcingMethodologyPage({

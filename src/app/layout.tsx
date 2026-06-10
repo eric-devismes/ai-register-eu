@@ -1,8 +1,27 @@
 import type { Metadata } from "next";
+import { Merriweather, Source_Sans_3 } from "next/font/google";
 import "./globals.css";
 import CookieConsent from "@/components/ui/CookieConsent";
 
+// Self-hosted via next/font: no runtime request to Google (GDPR-friendly).
+// latin-ext covers all currently active locales; add "greek"/"cyrillic"
+// subsets when activating el/bg.
+const merriweather = Merriweather({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-merriweather",
+  display: "swap",
+});
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-source-sans",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://vendorscope.eu"),
   title: {
     default: "VendorScope — AI Intelligence for European Decision-Makers",
     template: "%s | VendorScope",
@@ -30,7 +49,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className={`h-full antialiased ${merriweather.variable} ${sourceSans.variable}`}>
       <head>
         {/* Plausible Analytics — replace YOUR_DOMAIN with your domain when ready */}
         {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
@@ -40,16 +59,6 @@ export default function RootLayout({
             src="https://plausible.io/js/script.js"
           />
         )}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap"
-          rel="stylesheet"
-        />
       </head>
       <body className="min-h-full flex flex-col">
         {children}

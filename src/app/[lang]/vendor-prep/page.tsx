@@ -24,7 +24,7 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
   const locale = isValidLocale(lang) ? lang : "en";
-  return getPageMetadata(locale as Locale, "vendorPrep");
+  return getPageMetadata(locale as Locale, "vendorPrep", "/vendor-prep");
 }
 
 export default async function VendorPrepPage({ params }: PageProps) {

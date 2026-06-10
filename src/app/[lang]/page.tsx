@@ -19,7 +19,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { lang } = await params;
-  return getPageMetadata(lang as Locale, "home");
+  return getPageMetadata(lang as Locale, "home", "");
 }
 
 export default async function Home({ params }: PageProps) {

@@ -20,17 +20,17 @@ export default function NotFound() {
           </p>
 
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl w-full">
-            <Link href="/en/database"
+            <Link href="/database"
               className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm hover:border-[#003399] hover:shadow-sm transition">
               <p className="font-semibold text-gray-900">AI Database</p>
               <p className="text-xs text-gray-500">Browse 100+ AI systems</p>
             </Link>
-            <Link href="/en/regulations"
+            <Link href="/regulations"
               className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm hover:border-[#003399] hover:shadow-sm transition">
               <p className="font-semibold text-gray-900">Regulations</p>
               <p className="text-xs text-gray-500">EU AI Act, GDPR, DORA</p>
             </Link>
-            <Link href="/en/compare"
+            <Link href="/compare"
               className="rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm hover:border-[#003399] hover:shadow-sm transition">
               <p className="font-semibold text-gray-900">Compare</p>
               <p className="text-xs text-gray-500">Side-by-side analysis</p>
@@ -38,7 +38,7 @@ export default function NotFound() {
           </div>
 
           <Link
-            href="/en"
+            href="/"
             className="mt-8 inline-flex items-center gap-2 rounded-lg bg-[#003399] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#003399]/90"
           >
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">

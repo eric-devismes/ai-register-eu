@@ -74,7 +74,6 @@ export function DatabaseGrid({
     return matchesSearch && matchesRisk;
   });
 
-  const freeCount = filtered.filter((s) => s.isFree).length;
   const proCount = filtered.filter((s) => !s.isFree).length;
 
   return (

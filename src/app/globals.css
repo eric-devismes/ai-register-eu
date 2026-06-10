@@ -42,8 +42,8 @@
   --color-score-red-bg: #fde8e8;
   --color-score-red: #b91c1c;
 
-  --font-heading: "Merriweather", Georgia, serif;
-  --font-body: "Source Sans 3", "Segoe UI", Tahoma, sans-serif;
+  --font-heading: var(--font-merriweather), Georgia, serif;
+  --font-body: var(--font-source-sans), "Segoe UI", Tahoma, sans-serif;
 }
 
 html {
