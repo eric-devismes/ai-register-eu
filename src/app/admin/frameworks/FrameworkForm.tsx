@@ -11,6 +11,8 @@
  *   - Link to manage sections & policies (for existing frameworks)
  */
 
+import Link from "next/link";
+
 const BADGE_TYPES = ["EU", "Sector", "National"];
 
 const ENFORCEMENT_TYPES = [
@@ -195,7 +197,7 @@ export default function FrameworkForm({ industries, framework, action }: Framewo
           className="rounded-lg bg-eu-blue px-6 py-3 text-sm font-semibold text-white transition hover:bg-eu-blue-light">
           {framework ? "Save Changes" : "Create Framework"}
         </button>
-        <a href="/admin/frameworks" className="text-sm text-text-secondary hover:text-text-primary">Cancel</a>
+        <Link href="/admin/frameworks" className="text-sm text-text-secondary hover:text-text-primary">Cancel</Link>
       </div>
     </form>
   );

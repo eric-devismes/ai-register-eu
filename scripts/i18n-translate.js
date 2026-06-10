@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * i18n-translate — Backfills dictionary + report translations via Anthropic Claude.
  *

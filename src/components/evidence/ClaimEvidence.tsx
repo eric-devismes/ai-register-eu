@@ -7,6 +7,7 @@ import type { ClaimRow } from "@/types/claims";
 
 export function VerifiedBadge({ dateStr }: { dateStr: string | null }) {
   if (!dateStr) return null;
+  // eslint-disable-next-line react-hooks/purity -- freshness badge: reading the clock at render time is the point
   const days = Math.floor((Date.now() - new Date(dateStr).getTime()) / 86_400_000);
   const color = days <= 30
     ? "text-emerald-600 bg-emerald-50 border-emerald-200"

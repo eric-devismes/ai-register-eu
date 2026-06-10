@@ -25,6 +25,7 @@ export function TotpQrCode({ uri }: { uri: string }) {
   }
 
   return (
+    // eslint-disable-next-line @next/next/no-img-element -- locally generated data-URL QR code; next/image cannot optimize it
     <img
       src={dataUrl}
       alt="Scan this QR code with your authenticator app"

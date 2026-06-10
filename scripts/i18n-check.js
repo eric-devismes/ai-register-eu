@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable @typescript-eslint/no-require-imports */
 /**
  * i18n-check — Enforces the Publishing Translation Gate.
  *
@@ -351,7 +350,7 @@ function main() {
   let errorTotal = 0;
   let warnTotal = 0;
   const RULE_HINTS = {
-    "dictionary:missing-key": "Run `npm run i18n:translate` to auto-fill via DeepL.",
+    "dictionary:missing-key": "Run `npm run i18n:translate` to auto-fill via the Claude API.",
     "dictionary:empty": "Run `npm run i18n:translate` to fill empty keys.",
     "dictionary:untranslated": "Run `npm run i18n:translate` or add the term to scripts/i18n-glossary.json.",
     "dictionary:placeholders":

@@ -17,7 +17,6 @@
  * Requires: XAI_API_KEY env var (sign up at console.x.ai)
  */
 
-import type { MonitorResult } from "@/lib/news-monitor";
 import { prisma } from "@/lib/db";
 
 // ─── Types ─────────────────────────────────────────────
@@ -200,7 +199,7 @@ async function queryGrok(apiKey: string): Promise<GrokNewsItem[]> {
   }
 
   // ── Parse results into structured items ──
-  return await structureGrokResults(apiKey, allResults.join("\n\n---\n\n"), fromDate, toDate);
+  return await structureGrokResults(apiKey, allResults.join("\n\n---\n\n"));
 }
 
 /**
@@ -212,8 +211,6 @@ async function queryGrok(apiKey: string): Promise<GrokNewsItem[]> {
 async function structureGrokResults(
   apiKey: string,
   rawResults: string,
-  _fromDate: string,
-  _toDate: string,
 ): Promise<GrokNewsItem[]> {
   const res = await fetch("https://api.x.ai/v1/responses", {
     method: "POST",
@@ -300,7 +297,7 @@ Return ONLY a valid JSON array. No markdown, no explanation.`,
       .map((item) => ({
         ...item,
         // Final safety: catch any remaining hallucinated tweet URLs
-        sourceUrl: sanitizeFallback(item.sourceUrl, item.sourceLabel, item.title),
+        sourceUrl: sanitizeFallback(item.sourceUrl, item.sourceLabel),
       }));
   } catch (err) {
     console.warn("[grok-scanner] Failed to parse structure JSON:", (err as Error).message);
@@ -316,7 +313,7 @@ Return ONLY a valid JSON array. No markdown, no explanation.`,
  * replace it with the user's profile page — which always works.
  * Search URLs like "from:user keyword" often return empty on X.
  */
-function sanitizeFallback(url: string, sourceLabel: string, _title: string): string {
+function sanitizeFallback(url: string, sourceLabel: string): string {
   if (!url) {
     // No URL at all — try to build a profile link from sourceLabel
     const userMatch = sourceLabel?.match(/@(\w+)/);

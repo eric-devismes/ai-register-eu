@@ -12,6 +12,7 @@
  */
 
 import { useState } from "react";
+import Link from "next/link";
 import { ALL_GRADES, gradeToNumber, numberToGrade, gradeColor } from "@/lib/scoring";
 
 // Risk categories as defined by the EU AI Act
@@ -367,7 +368,7 @@ export default function SystemForm({ frameworks, industries, system, action }: S
           className="rounded-lg bg-eu-blue px-6 py-3 text-sm font-semibold text-white transition hover:bg-eu-blue-light">
           {system ? "Save Changes" : "Create System"}
         </button>
-        <a href="/admin/systems" className="text-sm text-text-secondary hover:text-text-primary">Cancel</a>
+        <Link href="/admin/systems" className="text-sm text-text-secondary hover:text-text-primary">Cancel</Link>
       </div>
     </form>
   );

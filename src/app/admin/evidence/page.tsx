@@ -74,7 +74,9 @@ export default async function EvidenceQueuePage({
   });
 
   // Last-7d fetcher pulse
-  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  // eslint-disable-next-line react-hooks/purity -- server component rendered per-request; reading the clock is intended
+  const now = Date.now();
+  const since = new Date(now - 7 * 24 * 60 * 60 * 1000);
   const [recentSnapshots, recentErrors, totalSources, publishedClaims] = await Promise.all([
     prisma.sourceSnapshot.count({ where: { fetchedAt: { gte: since } } }),
     prisma.sourceSnapshot.count({ where: { fetchedAt: { gte: since }, status: "fetch-error" } }),
@@ -247,7 +249,7 @@ export default async function EvidenceQueuePage({
                         </a>
                       )}
                       {t.dueBy && (
-                        <span className={t.dueBy.getTime() < Date.now() ? "text-red-600 font-semibold" : ""}>
+                        <span className={t.dueBy.getTime() < now ? "text-red-600 font-semibold" : ""}>
                           due {t.dueBy.toISOString().slice(0, 10)}
                         </span>
                       )}
